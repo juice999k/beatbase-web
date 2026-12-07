@@ -2,18 +2,18 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { getProducts } from '../data/mockData';
+import { getProducts } from '../data/api';
 import { formatCLP } from '../utils/format';
 
 export default function Navbar() {
   const { itemCount, total } = useCart();
-  const { user, isAdmin, logout } = useAuth();
+  const { user, isAdmin, isStaff, logout } = useAuth();
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    getProducts().then(setProducts);
+    getProducts().then(setProducts).catch(() => setProducts([]));
   }, []);
 
   // Buscador en vivo: filtra a medida que se escribe
@@ -35,6 +35,7 @@ export default function Navbar() {
     if (query.trim()) goTo(`/catalogo?q=${encodeURIComponent(query.trim())}`);
   };
 
+  if (user?.role === 'Vendedor') return <nav className="menu shadow" aria-label="Navegación del vendedor"><NavLink to="/admin/planes">Planes de API</NavLink><NavLink to="/admin/ordenes">Órdenes</NavLink><span className="menu-user">{user.name}</span><button type="button" className="btn btn-outline-light" onClick={()=>{void logout().catch(()=>{});navigate('/login');}}>Salir</button></nav>;
   return (
     <nav className="menu shadow" aria-label="Navegación principal">
       <NavLink to="/" end>🏠 Inicio</NavLink>
@@ -64,11 +65,11 @@ export default function Navbar() {
       </form>
 
       <div className="menu-actions">
-        {isAdmin && <NavLink to="/admin">🛠️ Admin</NavLink>}
+        {isStaff && <NavLink to={isAdmin ? "/admin" : "/admin/planes"}>Administración</NavLink>}
         {user ? (
           <>
             <span className="menu-user">👤 {user.name}</span>
-            <button type="button" className="btn btn-sm btn-outline-light" onClick={() => { logout(); navigate('/'); }}>Salir</button>
+            <button type="button" className="btn btn-sm btn-outline-light" onClick={() => { void logout().catch(() => {}); navigate('/'); }}>Salir</button>
           </>
         ) : (
           <NavLink to="/login">🔐 Ingresar</NavLink>

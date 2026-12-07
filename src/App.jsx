@@ -17,6 +17,7 @@ import NotFound from './pages/NotFound';
 import Dashboard from './pages/admin/Dashboard';
 import ManageProducts from './pages/admin/ManageProducts';
 import ManageOrders from './pages/admin/ManageOrders';
+import ManageUsers from './pages/admin/ManageUsers';
 
 export default function App() {
   return (
@@ -36,8 +37,9 @@ export default function App() {
           <Route path="login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
         </Route>
-        <Route path="admin" element={<ProtectedRoute role="Admin"><AdminLayout /></ProtectedRoute>}>
-          <Route index element={<Dashboard />} />
+        <Route path="admin" element={<ProtectedRoute roles={['Admin','Vendedor']}><AdminLayout /></ProtectedRoute>}>
+          <Route index element={<ProtectedRoute role="Admin"><Dashboard /></ProtectedRoute>} />
+          <Route path="usuarios" element={<ProtectedRoute role="Admin"><ManageUsers /></ProtectedRoute>} />
           <Route path="planes" element={<ManageProducts />} />
           <Route path="ordenes" element={<ManageOrders />} />
         </Route>

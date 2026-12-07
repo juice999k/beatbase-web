@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getOrderById } from '../data/mockData';
+import { getOrderById } from '../data/api';
 import { formatCLP, formatDate, splitIVA } from '../utils/format';
 
 export default function PaymentSuccess() {
@@ -39,13 +39,13 @@ export default function PaymentSuccess() {
           <h2 className="h5">🔑 Tu API Key (simulada)</h2>
           <p className="api-key mb-2">{order.apiKey}</p>
           <button type="button" className="btn btn-sm btn-outline-dark" onClick={copyKey}>{copied ? '✅ Copiada' : 'Copiar clave'}</button>
-          <p className="small text-muted mt-2 mb-0">También enviamos las credenciales a <strong>{order.customer.correo}</strong>.</p>
+          <p className="small text-muted mt-2 mb-0">Credencial de demostración vinculada a <strong>{order.customer.correo}</strong>. No se envía correo automático.</p>
         </div>
       </section>
 
       <section className="card shadow-sm mb-4">
         <div className="card-body">
-          <h2 className="h5">🧾 Boleta electrónica {order.number}</h2>
+          <h2 className="h5">🧾 Comprobante de demostración {order.number}</h2>
           <p className="small mb-3">
             {order.customer.nombre} {order.customer.apellidos} · {order.customer.calle}{order.customer.depto ? `, depto ${order.customer.depto}` : ''}, {order.customer.comuna}, {order.customer.region}
           </p>

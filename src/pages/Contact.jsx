@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import {sendContact} from '../data/api';
 import { validateContact } from '../utils/validators';
 
 const EMAIL = 'soporte@beatbase.dev';
@@ -13,12 +14,11 @@ export default function Contact() {
 
   const handleChange = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const problem = validateContact(form);
     if (problem) return setAlert(problem);
-    setAlert({ level: 'success', message: '¡Mensaje enviado correctamente! Nos pondremos en contacto en breves contigo' });
-    setForm(EMPTY);
+    try { const result=await sendContact(form); setAlert({level:'success',message:result.message}); setForm(EMPTY); } catch(err) { setAlert({level:'danger',message:err.message}); }
     return undefined;
   };
 
@@ -44,7 +44,7 @@ export default function Contact() {
         </div>
         <hr className="my-4" />
         <h2 className="h3 mb-3">📝 Formulario de Contacto</h2>
-        <p>Formulario de demostración. Los datos no se envían ni se guardan.</p>
+        <p>El mensaje se guarda en BeatBase. No se envía correo automático.</p>
         <form className="text-start" onSubmit={handleSubmit} noValidate>
           <div className="mb-3">
             <label htmlFor="nombre" className="form-label">👤 Nombre</label>

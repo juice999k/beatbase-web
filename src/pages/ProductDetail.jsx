@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Button from '../components/Button';
 import { useCart } from '../context/CartContext';
-import { getProductById } from '../data/mockData';
+import { getProductById } from '../data/api';
 import { formatCLP, formatRequests } from '../utils/format';
 
 export default function ProductDetail() {

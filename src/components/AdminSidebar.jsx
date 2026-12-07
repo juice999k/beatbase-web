@@ -1,22 +1,2 @@
-import { NavLink } from 'react-router-dom';
-
-const LINKS = [
-  { to: '/admin', label: '📊 Dashboard', end: true },
-  { to: '/admin/planes', label: '📦 Planes de API' },
-  { to: '/admin/ordenes', label: '🧾 Órdenes' },
-];
-
-export default function AdminSidebar() {
-  return (
-    <aside className="admin-sidebar" aria-label="Menú de administración">
-      <h2 className="h6 text-uppercase text-secondary px-3 pt-3">Backoffice</h2>
-      <ul className="nav flex-column">
-        {LINKS.map((l) => (
-          <li className="nav-item" key={l.to}>
-            <NavLink to={l.to} end={l.end} className="nav-link">{l.label}</NavLink>
-          </li>
-        ))}
-      </ul>
-    </aside>
-  );
-}
+import {NavLink} from 'react-router-dom';import {useAuth} from '../context/AuthContext';
+export default function AdminSidebar(){const {isAdmin}=useAuth();const links=[...(isAdmin?[['/admin','Dashboard'],['/admin/usuarios','Usuarios']]:[]),['/admin/planes','Planes de API'],['/admin/ordenes','Órdenes']];return <aside className="admin-sidebar" aria-label="Menú de administración"><h2 className="h6 px-3 pt-3">Administración</h2><ul className="nav flex-column">{links.map(([to,label])=><li className="nav-item" key={to}><NavLink className="nav-link" end={to==='/admin'} to={to}>{label}</NavLink></li>)}</ul></aside>;}

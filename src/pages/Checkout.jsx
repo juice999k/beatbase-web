@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { createOrder, simulatePayment } from '../data/mockData';
+import { createOrder, simulatePayment } from '../data/api';
 import { REGIONS } from '../data/regions';
 import { formatCLP } from '../utils/format';
 import { validateCheckout } from '../utils/validators';
@@ -42,6 +42,8 @@ export default function Checkout() {
       comuna: prev.comuna || user.address?.comuna || '',
     }));
   }, [user]);
+
+  if (!user) return <main className="container py-5"><div className="alert alert-info">Inicia sesión para registrar tu compra. <Link to="/login">Ingresar</Link></div></main>;
 
   if (items.length === 0) {
     return (

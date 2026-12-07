@@ -10,8 +10,8 @@ module.exports = function (config) {
       'karma-spec-reporter',
       'karma-coverage',
     ],
-    files: ['tests/components.spec.js'],
-    preprocessors: { 'tests/components.spec.js': ['webpack'] },
+    files: ['tests/components.spec.js', 'tests/security.spec.js'],
+    preprocessors: { 'tests/components.spec.js': ['webpack'], 'tests/security.spec.js':['webpack'] },
     webpack: {
       mode: 'development',
       devtool: 'inline-source-map',
@@ -26,7 +26,7 @@ module.exports = function (config) {
               loader: 'babel-loader',
               options: {
                 plugins: process.env.COVERAGE
-                  ? [['istanbul', { include: ['src/**/*.{js,jsx}'], exclude: ['tests/**'] }]]
+                  ? [['istanbul', { include: ['src/**/*.{js,jsx}'], exclude: ['tests/**'], all: true }]]
                   : [],
                 presets: [
                   ['@babel/preset-env', { targets: { chrome: '100' } }],
@@ -40,7 +40,7 @@ module.exports = function (config) {
     },
     reporters: process.env.COVERAGE ? ['spec', 'coverage'] : ['spec'],
     specReporter: { suppressSkipped: true, showSpecTiming: true },
-    coverageReporter: { dir: 'coverage', reporters: [{ type: 'text' }, { type: 'html', subdir: 'html' }] },
+    coverageReporter: { dir: 'coverage', reporters: [{ type: 'text' }, { type: 'html', subdir: 'html' },{type:'json-summary',subdir:'.',file:'coverage-summary.json'},{type:'json',subdir:'.',file:'coverage-final.json'}] },
     browsers: ['ChromeHeadlessCI'],
     customLaunchers: {
       ChromeHeadlessCI: { base: 'ChromeHeadless', flags: ['--no-sandbox'] },

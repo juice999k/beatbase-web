@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { useCart } from '../context/CartContext';
-import { getCategories, getProducts } from '../data/mockData';
+import { getCategories, getProducts } from '../data/api';
 
 export function ProductList({ products, onAddToCart }) {
   if (products.length === 0) {
@@ -26,13 +26,14 @@ export default function Catalog({ categoryId = null }) {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error,setError]=useState('');
 
   useEffect(() => {
     Promise.all([getProducts(), getCategories()]).then(([p, c]) => {
       setProducts(p);
       setCategories(c);
       setLoading(false);
-    });
+    }).catch(e=>{setError(e.message);setLoading(false);});
   }, []);
 
   const visible = useMemo(
@@ -48,7 +49,7 @@ export default function Catalog({ categoryId = null }) {
   const current = categories.find((c) => c.id === categoryId);
 
   return (
-    <main className="container py-5">
+    <main className="container py-5">{error&&<div className="alert alert-danger" role="alert">{error}</div>}
       <h1 className="page-title mb-1">{current ? current.name : 'Catálogo de Planes y Servicios'}</h1>
       <p className="text-muted mb-4">{current ? current.description : 'Contrata planes de suscripción, add-ons y módulos de la API de BeatBase.'}</p>
 

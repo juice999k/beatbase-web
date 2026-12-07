@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getProducts } from '../data/mockData';
+import { getProducts } from '../data/api';
 import { formatCLP, formatRequests } from '../utils/format';
 
 const ARTISTS = [
@@ -11,12 +11,14 @@ const ARTISTS = [
 
 export default function Home() {
   const [plans, setPlans] = useState([]);
+  const [error,setError]=useState('');
   useEffect(() => {
-    getProducts().then((all) => setPlans(all.filter((p) => p.categoryId === 'cat-subs')));
+    getProducts().then((all) => setPlans(all.filter((p) => p.categoryId === 'cat-subs'))).catch(e=>setError(e.message));
   }, []);
 
   return (
     <>
+      {error && <div className="alert alert-danger" role="alert">{error}</div>}
       <header id="inicio" className="cabecera text-center py-5 shadow-sm">
         <h1 className="display-4 fw-bold">🎶 BeatBase</h1>
         <p className="lead">Plataforma de datos musicales y APIs inspirada en Spotify 🎧</p>

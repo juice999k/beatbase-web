@@ -9,11 +9,7 @@ import Checkout from "../src/pages/Checkout";
 import { ProductList } from "../src/pages/Catalog";
 import { AuthProvider } from "../src/context/AuthContext";
 import { CartProvider, useCart } from "../src/context/CartContext";
-import {
-  SEED_PRODUCTS,
-  getProducts,
-  resetMockData,
-} from "../src/data/mockData";
+import {SEED_PRODUCTS} from './fixtures';
 import { addItem, calcSubtotal, calcTotal } from "../src/utils/cartUtils";
 import { formatCLP } from "../src/utils/format";
 
@@ -21,7 +17,7 @@ import { formatCLP } from "../src/utils/format";
 function renderApp(ui, { items = [], route = "/" } = {}) {
   return render(
     <MemoryRouter initialEntries={[route]}>
-      <AuthProvider initialUser={null}>
+      <AuthProvider initialUser={{id:'u-test',role:'Cliente'}}>
         <CartProvider initialItems={items} persist={false}>
           {ui}
         </CartProvider>
@@ -50,13 +46,13 @@ const CART_ITEMS = [
 describe("BeatBase – componentes", () => {
   beforeEach(() => {
     localStorage.clear();
-    resetMockData();
+
   });
   afterEach(cleanup);
 
   // 1
   it("1. Renderizado de lista: el catálogo muestra exactamente los planes del mock", async () => {
-    const products = await getProducts();
+    const products = SEED_PRODUCTS;
     const { container } = renderApp(
       <ProductList products={products} onAddToCart={() => {}} />,
     );

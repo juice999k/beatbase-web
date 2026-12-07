@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "karma start karma.conf.cjs --single-run",
     "test:jsdom": "karma start karma.conf.cjs --single-run --browsers jsdom",
-    "test:coverage": "cross-env COVERAGE=1 karma start karma.conf.cjs --single-run --browsers jsdom",
+    "test:coverage": "cross-env COVERAGE=1 karma start karma.conf.cjs --single-run",
     "test:watch": "karma start karma.conf.cjs"
   },
   "dependencies": {

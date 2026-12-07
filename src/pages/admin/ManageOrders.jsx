@@ -1,14 +1,16 @@
 import { Fragment, useEffect, useState } from 'react';
-import { getOrders } from '../../data/mockData';
+import { getOrders } from '../../data/api';
 import { formatCLP, formatDate } from '../../utils/format';
 
 export default function ManageOrders() {
   const [orders, setOrders] = useState(null);
   const [openId, setOpenId] = useState(null);
+  const [error,setError]=useState('');
   useEffect(() => {
-    getOrders().then((o) => setOrders([...o].reverse()));
+    getOrders().then((o) => setOrders([...o].reverse())).catch(e=>setError(e.message));
   }, []);
 
+  if (error) return <div className="alert alert-danger" role="alert">{error}</div>;
   if (!orders) return <div className="spinner-border text-success" role="status" />;
 
   return (

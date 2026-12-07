@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LOW_STOCK_THRESHOLD, getOrders, getProducts } from '../../data/mockData';
+import { LOW_STOCK_THRESHOLD, getOrders, getProducts } from '../../data/api';
 import { formatCLP } from '../../utils/format';
 
 function StatCard({ title, value, icon, alert = false }) {
@@ -18,16 +18,18 @@ function StatCard({ title, value, icon, alert = false }) {
 
 export default function Dashboard() {
   const [data, setData] = useState(null);
+  const [error,setError]=useState('');
   useEffect(() => {
-    Promise.all([getProducts(), getOrders()]).then(([products, orders]) => setData({ products, orders }));
+    Promise.all([getProducts(), getOrders()]).then(([products, orders]) => setData({ products, orders })).catch(e=>setError(e.message));
   }, []);
 
+  if (error) return <div className="alert alert-danger" role="alert">{error}</div>;
   if (!data) return <div className="spinner-border text-success" role="status" />;
 
   const { products, orders } = data;
   const billed = orders.reduce((acc, o) => acc + o.total, 0);
   const subscriptionsSold = orders.flatMap((o) => o.items).filter((it) => it.period === 'mes').reduce((acc, it) => acc + it.quantity, 0);
-  const critical = products.filter((p) => p.stock != null && p.stock <= LOW_STOCK_THRESHOLD);
+  const critical = products.filter((p) => p.stock != null && p.stock <= (p.criticalStock ?? LOW_STOCK_THRESHOLD));
 
   return (
     <>
@@ -39,7 +41,7 @@ export default function Dashboard() {
         <StatCard title="Alertas de capacidad crítica" value={critical.length} icon="⚠️" alert={critical.length > 0} />
       </div>
 
-      <h2 className="h5">⚠️ Planes con cupos críticos (≤ {LOW_STOCK_THRESHOLD})</h2>
+      <h2 className="h5">⚠️ Planes con cupos críticos según su umbral configurado</h2>
       {critical.length === 0 ? (
         <p className="text-muted">Sin alertas por ahora.</p>
       ) : (
